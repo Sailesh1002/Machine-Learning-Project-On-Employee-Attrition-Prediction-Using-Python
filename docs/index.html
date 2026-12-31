@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore how threshold selection affects employee attrition classification on IBM's fictional HR data."
+    />
+    <title>Attrition Lab · Sailesh Pedapudi</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#b9ef99" />
+            <path
+              d="M7 25V18M14 25V10M21 25V15M28 25V7"
+              stroke="#133531"
+              stroke-width="4"
+            /></svg
+          >Attrition Lab</strong
+        >
+        <div>
+          <a href="#method">Method</a
+          ><a href="https://github.com/Sailesh1002/Machine-Learning-Project-On-Employee-Attrition-Prediction-Using-Python"
+            >Source code ↗</a
+          >
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="overline">
+          Model evaluation &nbsp; / &nbsp; IBM fictional HR data
+        </div>
+        <h1>What does accuracy miss?</h1>
+        <p>
+          Predicting everyone stays is <b id="baseline">84% accurate</b>. It
+          misses all 47 departures. Explore what changes when a model flags more
+          cases.
+        </p>
+      </div>
+      <div id="error" role="alert"></div>
+      <section class="controls">
+        <div class="models" role="group" aria-label="Choose a classifier">
+          <button data-model="logistic" aria-pressed="true">
+            Logistic regression</button
+          ><button data-model="forest" aria-pressed="false">
+            Random forest
+          </button>
+        </div>
+        <div class="adjust">
+          <label for="slider"
+            >Threshold <output for="slider" id="cutoff"></output></label
+          ><input
+            id="slider"
+            type="range"
+            min="0"
+            max="100"
+            value="38"
+            step="1"
+          /><button id="reset">Reset</button>
+        </div>
+      </section>
+      <div class="panels">
+        <section class="card">
+          <div class="row">
+            <h2>Precision and recall</h2>
+            <span class="micro" id="mode"></span>
+          </div>
+          <div class="stats">
+            <div class="teal"><span>Precision</span><b id="precision"></b></div>
+            <div class="blue"><span>Recall</span><b id="recall"></b></div>
+            <div><span>F1 score</span><b id="f1"></b></div>
+            <div><span>Accuracy</span><b id="accuracy"></b></div>
+          </div>
+          <svg
+            id="chart"
+            role="img"
+            aria-label="Precision and recall by score threshold"
+            viewBox="0 0 540 214"
+          ></svg>
+          <div class="axis">Score threshold</div>
+        </section>
+        <section class="card outcome">
+          <div class="row">
+            <h2>Outcomes</h2>
+            <span class="micro">294 test cases</span>
+          </div>
+          <p class="summary" id="summary" aria-live="polite"></p>
+          <div id="grid" aria-hidden="true"></div>
+          <div class="legend">
+            <div><i class="tp"></i>Detected departures<b id="tp"></b></div>
+            <div><i class="fn"></i>Missed departures<b id="fn"></b></div>
+            <div><i class="fp"></i>False alarms<b id="fp"></b></div>
+            <div><i class="tn"></i>Correct stays<b id="tn"></b></div>
+          </div>
+        </section>
+      </div>
+      <section class="card table">
+        <div class="row">
+          <h2>Model comparison</h2>
+          <button id="download">Export CSV ↓</button>
+        </div>
+        <p>
+          Each model uses its own threshold selected by five-fold
+          cross-validation. Moving the slider leaves this comparison unchanged.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Threshold</th>
+                <th>Avg. precision</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1</th>
+                <th>Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <details id="method" class="card">
+        <summary>How the experiment works</summary>
+        <p>
+          Of 1,470 fictional records, 1,176 went into training and 294 into a
+          stratified test set. Each training fold fits its own scaler and
+          categorical encoder. The model with the highest out-of-fold average
+          precision opens first. Each model’s default threshold maximizes
+          out-of-fold F1.
+        </p>
+        <p>
+          Precision measures how many flagged cases were departures. Recall
+          measures how many departures the model found. F1 is their harmonic
+          mean. Average precision summarizes the ranking over all unique scores.
+          A dash means there were no positive predictions.
+        </p>
+        <p id="interval"></p>
+        <p>
+          Use the slider for exploration only. These scores cannot establish why
+          people leave or guide decisions about real employees.
+        </p>
+      </details>
+      <footer>
+        Built by <a href="https://github.com/Sailesh1002">Sailesh Pedapudi</a> ·
+        <a
+          href="https://github.com/IBM/employee-attrition-aif360/tree/13287d5f717dc978eda249aef4665e04c7cec8b0/data"
+          >Dataset source ↗</a
+        >
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
