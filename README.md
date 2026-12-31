@@ -2,11 +2,11 @@
 
 **How can a classifier get 84% accuracy and miss every departure?** In the 294-record test set, 247 people stayed. A rule that always predicts “stays” gets those 247 right while missing all 47 departures.
 
-[Download the offline dashboard](https://github.com/Sailesh1002/Machine-Learning-Project-On-Employee-Attrition-Prediction-Using-Python/raw/refs/heads/main/Attrition_Lab.html) · [Read the model card](MODEL_CARD.md) · [Inspect the results](docs/report.json) · [Run locally](#run-locally)
+[Try the live dashboard](https://sailesh1002.github.io/Machine-Learning-Project-On-Employee-Attrition-Prediction-Using-Python/) · [Offline HTML](https://github.com/Sailesh1002/Machine-Learning-Project-On-Employee-Attrition-Prediction-Using-Python/raw/refs/heads/main/Attrition_Lab.html) · [Read the model card](MODEL_CARD.md) · [Inspect the results](docs/report.json) · [Run locally](#run-locally)
 
-This rebuild of my MCA employee attrition project compares two classifiers on IBM’s fictional HR dataset. Download the HTML file, open it in a browser and move the score threshold to see every false alarm and missed departure. The dashboard uses aggregate counts and works without a backend.
+This rebuild of my MCA employee attrition project compares two classifiers on IBM’s fictional HR dataset. Move the score threshold to see every false alarm and missed departure. The dashboard uses aggregate counts and works without a backend.
 
-[![Dashboard showing 21 detected departures, 26 missed departures and 14 false alarms at the 38% threshold](assets/dashboard.png)](https://github.com/Sailesh1002/Machine-Learning-Project-On-Employee-Attrition-Prediction-Using-Python/raw/refs/heads/main/Attrition_Lab.html)
+[![Dashboard showing 21 detected departures, 26 missed departures and 14 false alarms at the 38% threshold](assets/dashboard.png)](https://sailesh1002.github.io/Machine-Learning-Project-On-Employee-Attrition-Prediction-Using-Python/)
 
 ## What changed when I lowered the threshold?
 
